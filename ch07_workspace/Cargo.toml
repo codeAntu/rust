@@ -1,0 +1,8 @@
+[workspace]
+members = [
+    "shapes",
+    "runner",
+]
+resolver = "2"
+
+
