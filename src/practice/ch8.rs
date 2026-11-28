@@ -69,18 +69,23 @@
 // E8.5 Convert a string "héllo" into bytes and into chars.
 // Print the lengths of each. Explain the difference in a comment.
 
+// pub fn run() {
+//     let s = "héllo";
+
+//     let bytes = s.as_bytes();
+
+//     let chars = s.chars();
+
+//     println!("Length of bytes: {}", bytes.len());
+//     println!("Length of chars: {}", chars.clone().count());
+
+//     // The difference in length is due to the fact that the character 'é' is represented by two bytes in UTF-8 encoding,
+//     // while it is considered a single character. Therefore, the byte length is greater than the character count.
+// }
+
 pub fn run() {
-    let s = "héllo";
-
-    let bytes = s.as_bytes();
-
-    let chars = s.chars();
-
-    println!("Length of bytes: {}", bytes.len());
-    println!("Length of chars: {}", chars.clone().count());
-
-    // The difference in length is due to the fact that the character 'é' is represented by two bytes in UTF-8 encoding,
-    // while it is considered a single character. Therefore, the byte length is greater than the character count.
+    let word = "hello";
+    println!("Pig Latin of '{}': {}", word, pig_latin(word));
 }
 
 fn pig_latin(word: &str) -> String {

@@ -2,5 +2,5 @@ mod book;
 mod practice;
 
 fn main() {
-    practice::ch8::run();
+    practice::ch9::run();
 }
