@@ -19,11 +19,26 @@ fn main() {
 fn run(config: Config) -> Result<(), Box<dyn Error>> {
     println!("Searching for {}", config.query);
     println!("In file {}", config.filename);
-    let content = fs::read_to_string(config.filename)?;
 
-    println!("With text:\n{}", content);
+    let content = fs::read_to_string(config.filename)?;
+    let results = search(&config.query, &content);
+
+    if results.is_empty() {
+        println!("No matches for '{}'", config.query);
+    } else {
+        for line in results {
+            println!("{line}");
+        }
+    }
 
     Ok(())
+}
+
+fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
+    contents
+        .lines()
+        .filter(|line| line.contains(query))
+        .collect()
 }
 
 struct Config {
@@ -40,5 +55,24 @@ impl Config {
         let filename = args[2].clone();
 
         Ok(Config { query, filename })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn finds_matching_lines() {
+        let contents = "\
+Rust:
+safe, fast, productive.
+Pick three.";
+
+        assert_eq!(
+            vec!["safe, fast, productive."],
+            search("duct", contents)
+        );
+        assert!(search("missing", contents).is_empty());
     }
 }
